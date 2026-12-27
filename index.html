@@ -47,7 +47,7 @@ addEventListener('message',e=>{
     if(m.tty==='keep'){if(m.token)localStorage.setItem(KEY,String(m.token).slice(0,100));else localStorage.removeItem(KEY)}
   }catch(x){}
 });
-function open(){$('intro').hidden=true;$('app').hidden=false;frame=document.createElement('iframe');frame.src=APP;frame.title='TTY SELECT';frame.allow='clipboard-write; camera';$('app').append(frame)}
+function open(){$('intro').hidden=true;$('app').hidden=false;frame=document.createElement('iframe');frame.src=APP;frame.title='TTY SELECT';frame.allow='clipboard-write; camera; web-share';$('app').append(frame)}
 const phone=/iPhone|iPad|iPod/.test(navigator.userAgent),installed=navigator.standalone||matchMedia('(display-mode:standalone)').matches;
 if(phone&&!installed)$('intro').hidden=false;else open();
 $('go').onclick=open;
